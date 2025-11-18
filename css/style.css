@@ -1,0 +1,208 @@
+@charset "utf-8";
+
+
+/* =Reset default browser CSS.
+Based on work by Eric Meyer: http://meyerweb.com/eric/tools/css/reset/index.html
+-------------------------------------------------------------- */
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td {border: 0;font-family: inherit;font-size: 100%;font-style: inherit;font-weight: inherit;margin: 0;outline: 0;padding: 0;vertical-align: baseline;}
+:focus {outline: 0;}
+
+ol, ul {list-style: none;}
+table {border-collapse: separate;border-spacing: 0;}
+caption, th, td {font-weight: normal;text-align: left;}
+blockquote:before, blockquote:after,q:before, q:after {content: "";}
+blockquote, q {quotes: "" "";}
+a img{border: 0;}
+figure{margin:0}
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section {display: block;}
+/* -------------------------------------------------------------- */
+
+
+
+/* === Giant Polaroid background =============================== */
+/* 調整用のカスタムプロパティ（必要に応じて数値を変えてください） */
+:root{
+  --card-w: min(1100px, 92vw);         /* カード全体の幅 */
+  --card-r: 14px;                      /* カード角の丸み（0でも可） */
+  --border: clamp(18px, 3vmin, 44px);  /* 上/左右の白フチ */
+  --border-bottom: calc(var(--border) * 2.8); /* 下の白フチ（ポラ特有の太い縁） */
+  --shadow: 0 20px 60px rgba(0,0,0,.25), 0 4px 20px rgba(0,0,0,.15);
+  
+  /* 背景を画像に */
+  --bg: url("../images/bg2.jpg") center/cover no-repeat fixed;
+}
+
+/* 背景の地色と中央寄せ */
+html, body { height: 100%; }
+body{
+  background: var(--bg);
+  min-height: 100svh;
+}
+
+/* カード本体（白い相紙） */
+body::before{
+  content:"";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: var(--card-w);
+  /* 高さ：インスタントフィルムの比率に近い値（調整可） */
+  height: calc(var(--card-w) * 1.18);
+  transform: translate(-50%,-50%);
+  background: #fff;
+  border-radius: var(--card-r);
+  box-shadow: var(--shadow);
+  z-index: 0;           /* 背景に回す */
+}
+
+/* 写真窓（上側に寄った“写真が入る部分”） */
+body::after{
+  content:"";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--card-w) - (var(--border) * 2));
+  height: calc(calc(var(--card-w) * 1.18) - var(--border) - var(--border-bottom));
+  transform: translate(-50%,-50%);
+  border-radius: max(6px, calc(var(--card-r) - 4px));
+  /* “黒い台紙の窓”っぽい見た目。ここを好みで変更 */
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.18)); /* 微妙な落ち着き */
+  z-index: 0;
+}
+
+/* 既存コンテンツは背景より手前に置く */
+.wrapper{
+  position: relative;
+  z-index: 1;
+  /* 写真窓の幅に概ね合わせると“窓内に収まっている感”が出る */
+  max-width: calc(var(--card-w) - (var(--border) * 2));
+  margin-inline: auto;
+  /* ビューポート中央のカードに重ねるための余白調整（任意） */
+  padding-block: clamp(24px, 4vmin, 48px);
+}
+
+/* スクロール時も“カード”は固定で居続ける */
+@media (max-width: 560px){
+  :root{
+    --card-r: 10px;
+  }
+}
+
+/* 基本レイアウト */
+body {
+	margin: 20px 10px;
+	font: 12px "ヒラギノ丸ゴ ProN W4", "Hiragino Maru Gothic ProN", "メイリオ", "Meiryo", "ＭＳ Ｐゴシック", "MS PGothic", Sans-Serif;
+	
+	background: var(--bg);
+	min-height: 100svh;
+}
+
+.wrapper{
+	width: 960px;
+	margin: 0 auto;
+}
+
+.header_top {
+	margin-bottom: 10px;
+	overflow: hidden;
+}
+
+/* リンク設定 */
+a {
+	color: #86b12e;
+  }
+  a:hover {
+	color: #4f4f4f;
+  }
+  a:hover img {
+	opacity: 0.8;
+  }
+  
+  /* サイト名・ロゴ */
+  .header_top {
+	/*追加*/
+	display: flex;
+	justify-content: space-between;
+  }
+  
+  /* ナビゲーション */
+  .header_navigation ul {
+	margin: 0;
+	padding: 0;
+  }
+  .header_navigation ul li {
+	display: inline-block;
+	font-size: 22px;
+  }
+  .header_navigation ul li a {
+	text-decoration: none;
+	margin-left: 20px;
+ 
+}
+
+/* スライド設定 */
+#slideshow {
+	position: relative;
+	height: 350px;
+  }
+  #slideshow IMG {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	opacity: 0;
+  }
+  #slideshow IMG.active {
+	z-index: 3;
+	opacity: 1;
+  }
+  #slideshow IMG.last-active {
+	z-index: 2;
+  
+}
+
+/* メインビジュアル */
+/* ========= 幻灯片对齐拍立得窗口 ========= */
+.main_visual {
+  /* 让它和相纸窗口的宽度一致 */
+  max-width: calc(var(--card-w) - (var(--border) * 2));
+  margin: 0 auto 70px auto; /* 居中并保留底部间距 */
+
+  /* 高度根据内容自适应 */
+  height: auto;
+
+
+}
+
+/* 幻灯片里的图片根据原始尺寸显示 */
+#slideshow img {
+  width: 100%;      /* 宽度拉满容器 */
+  height: auto;     /* 高度保持比例，不会强行拉伸 */
+  object-fit: contain; /* 图片小的时候不会被裁剪 */
+}
+/* フッター */
+.footer_top {
+	margin: 40px 0;
+}
+
+.footer_navigation ul {
+	margin: 10px 0;
+	font-size: 14px;
+}
+
+.footer_navigation ul li {
+	display: inline-block;
+}
+
+.footer_navigation ul li a {
+	text-decoration: none;
+	margin-right: 10px;
+}
+
+small {
+	
+	font-size: 12px;
+  
+}
+  

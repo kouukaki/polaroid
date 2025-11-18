@@ -1,0 +1,71 @@
+@charset "utf-8";
+
+/* フォント設定 */
+article h2 {
+    font-size: 2.6rem;
+    color: #000000;
+    margin: 25px 0;
+  }
+  article p {
+    font-size: 1.2rem;
+    line-height: 2;
+    margin: 25px 0;
+    text-align: justify;
+  }
+  
+  /* sectionのbox設定 */
+  .content {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+    padding: 0;
+  }
+  .content img {
+    width: 100%;
+  }
+  
+  /* コンテンツエリア */
+  .content_area {
+    width: auto;
+    padding: 20px 80px;
+    margin: 120px 20px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(150, 150, 150, 0.1);
+    box-shadow: 0px 0px 8px 4px rgba(0, 0, 0, 0.4);
+  }
+  
+  /* sectionの背景設定 */
+  .first {
+    background: url(../images/bg-parallax01.jpg) no-repeat fixed;
+    background-size: cover;
+  }
+  .second {
+    background: url(../images/bg-parallax02.jpg) no-repeat fixed;
+    background-size: cover;
+  }
+  .third {
+    background: url(../images/bg-parallax03.jpg) no-repeat fixed;
+    background-size: cover;
+  }
+  .last {
+    height: 600px;
+    display: flex;
+    align-items: center;
+    background: url(../images/bg-parallax05.jpg) no-repeat fixed;
+    background-size: cover;
+  }
+  .last_body {
+    padding-left: 40px;
+  }
+  .last h2 {
+    color: white;
+    font-size: 3rem;
+    text-shadow: 0 0 16px rgba(140, 123, 96, 0.8);
+  }
+  .last p {
+    color: white;
+    font-size: 1.6rem;
+    text-shadow: 0 0 16px rgba(140, 123, 96, 0.8);
+  }
+  

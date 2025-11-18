@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="utf-8">
+    <title>ポラロイド</title>
+    <link rel="stylesheet" href="css/ress.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/parallax.css">
+</head>
+
+<body>
+   
+  <div class="wrapper">
+    <header class="header_top">
+      <div class="header_title">
+        <h1><a href="index.html"><img src="images/Polaroid_Logo_2020.svg" alt="polaroid logo"></a></h1>
+      </div>
+    
+    </header>
+
+    <div class="main_visual">
+      <div id="slideshow">
+        <img src="images/top_image001.jpg" alt="Slideshoe Image 1" class="active">
+        <img src="images/top_image002.jpg" alt="Slideshoe Image 2">
+        <img src="images/top_image003.jpg" alt="Slideshoe Image 3">
+        <img src="images/top_image004.jpg" alt="Slideshoe Image 4">
+      </div>
+    </div>
+
+    <article>
+
+      <section class="first content">
+        <div class="content_area">
+          <h2>ポラロイド·ブランド</h2>
+          <img src="images/bg-parallax04.jpg" alt="polaroid">
+          <p>ポラロイド（Polaroid）は、1937年にアメリカでエドウィン・ランドによって創立された企業です。ランドは瞬時に写真が現像される技術の開発に情熱を注ぎ、1947年に世界初のインスタントカメラを発表しました。これにより、撮影後すぐに写真を見ることができるという画期的な体験を一般に提供しました。1960年代から1980年代にかけて、ポラロイドはインスタント写真の代名詞となり、多くの家庭やプロの写真家に愛用されました。しかし、デジタルカメラの普及に伴い市場は縮小し、2008年に一度企業は破産を申請しました。その後、ポラロイドブランドは再編され、現在はインスタントカメラやフィルム、関連アクセサリーを展開し、クラシックな魅力とデジタル時代の利便性を融合させた製品を世界中で提供しています。</p>
+        </div>
+      </section>
+
+      <section class="second content">
+        <div class="content_area">
+          <h2>ポラロイド·写真家</h2>
+          <p>ポラロイド（Polaroid）は、即時に現像される特性と独特の色味・質感により、プロ・アマを問わず写真家に愛されています。例えば、日本の写真家荒木経惟（Nobuyoshi Araki）や森山大道（Daido Moriyama）もポラロイドを用いた作品を発表し、即時性を活かしたスナップや実験的表現、作品の資料化に活用しています。デジタルとは異なる偶然性と温かみが、現代のクリエイティブ表現において重要な役割を果たしています。</p>
+        </div>
+      </section>
+
+      <section class="third content">
+        <div class="content_area">
+          <h2>ポラロイド·ファッション</h2>
+          <p>ポラロイド（Polaroid）は、そのレトロな質感と即時写真の魅力で、日本のファッション界でも注目されています。例えば、川久保玲（COMME des GARÇONS）や森永邦彦（mintdesigns）のショーではポラロイドが撮影や資料として活用され、若手フォトグラファーや雑誌編集者も広告やビジュアル制作に取り入れています。これにより、ポラロイドは単なるカメラを超え、ファッション表現の象徴的アイテムとなっています。</p>
+        </div>
+      </section>
+
+      <section class="last content">
+        <div class="last_body">
+          <h2>ポラロイド·紹介</h2>
+          <p>By KaKi Gao</p>
+        </div>
+      </section>
+
+    </article>
+
+    <footer class="footer_top">
+      <small>&copy; Polaroid</small>
+    </footer>
+  </div>
+
+  <script type="text/javascript" src="js/jquery-1.10.1.min.js"></script>
+  <script type="text/javascript">
+    function slideSwitch() {
+      var $active = $('#slideshow IMG.active');
+      if ($active.length == 0) $active = $('#slideshow IMG:last');
+      var $next = $active.next().length ? $active.next()
+        : $('#slideshow IMG:first');
+      $active.addClass('last-active');
+      $next.css({ opacity: 0.0 })
+        .addClass('active')
+        .animate({ opacity: 1.0 }, 1000, function () {
+          $active.removeClass('active last-active');
+        });
+    }
+
+    $(function () {
+      setInterval("slideSwitch()", 3000);
+    });
+  </script>
+
+
+
+
+
+    
+</body>
+</html>
